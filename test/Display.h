@@ -4,38 +4,28 @@
 #include "Bitmaps.h"
 #include "KeyFunctionImageMap.h"
 #include "Keyboard.h"
-#include "BleHid.h"
+#include "Bluetooth.h"
+#include "Timers.h"
+#include "BltState.h"
+#include "GridState.h"
+#include "Menu.h"
 
 U8G2_SSD1306_128X64_NONAME_1_HW_I2C display(U8G2_R0);
+void _Draw(KeyFunction* f, bool* state, int btState) {
+  display.setDrawColor(1);
+  DrawGridState(display);
+  if (!DrawMenu(display)) {
+    DrawBltState(display);
+    if (menu.GetValue(Menu::Option::ShowTimers) != 0)
+      DrawTimers(display);
+  }
+}
+
 bool isSSD1306Available(uint8_t address = 0x3C) {
   Wire.beginTransmission(address);
   return (Wire.endTransmission() == 0);
 }
-void _Draw(KeyFunction* f, bool* state, int btState) {
-  display.setDrawColor(1);
-  switch (btState) {
-    case 0: imagebluetoothOf.Draw(display, 110, 1); break;
-    case 1: imagebluetoothOn.Draw(display, 110, 1); break;
-    case 2: imagebluetoothSearchingDisconnected.Draw(display, 110, 1); break;
-    case 3: imagebluetoothSearching.Draw(display, 110, 1); break;
-    default: break;
-  }
 
-  for (int i = 0; i < 5; i++) {
-    for (int j = 0; j < 5; j++) {
-      int x = i * 12;
-#ifdef LEFT_SIDE
-      x = (4 - i) * 12;
-#endif
-      int y = (4 - j) * 12;
-      display.setDrawColor(1);
-      GetKeyFunctionImage(f[i * 5 + j]).Draw(display, x + 1, y + 1);
-      display.setDrawColor(2);
-      if (state[i * 5 + j])
-        display.drawBox(x, y, 12, 12);
-    }
-  }
-}
 bool working = false;
 void DisplayDraw() {
   static int lastKeyPressState = keyboard.GetKeyPressState();
@@ -62,7 +52,7 @@ void DisplayDraw() {
     btState = bluetooth.GetState();
 
     if (keyPressState == lastKeyPressState && lastBluetoothState == btState) {
-      if (!disabled && millis() - lastDrawTime >= 1000 * 120) {
+      if (!disabled && millis() - lastDrawTime >= 1000 * menu.GetValue(Menu::Option::DisplayOnTimeout)) {
         display.firstPage();
         firstPage = !display.nextPage();
         disabled = true;
@@ -101,6 +91,7 @@ void DisplayInit() {
   if (isSSD1306Available) {
     display.begin();
     display.setContrast(1);
+    display.setFont(u8g2_font_ncenB08_tr);
     working = true;
   }
 }

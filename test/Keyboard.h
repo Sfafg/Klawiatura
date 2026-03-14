@@ -1,6 +1,5 @@
 #pragma once
 #include "KeyFunction.h"
-#include "Adafruit_TinyUSB.h"
 
 class Keyboard {
   uint32_t timers[25] = {};
@@ -69,11 +68,11 @@ private:
         LAYER_SPECIAL, LAYER_0, LAYER_1, MOD_LSHIFT, MOD_LCTRL },
 
       // L2'
-      { TURNOFF, NONE, NONE, NONE, AGAIN,
-        VOLUMEUP, MOUSE_B1, MOUSE_UP, MOUSE_B2, PLAYPAUSE,
-        VOLUMEDOWN, MOUSE_RIGHT, MOUSE_B3, MOUSE_LEFT, NEXTSONG,
-        MUTE, SCROLL_DOWN, MOUSE_DOWN, SCROLL_UP, PREVIOUSSONG,
-        LAYER_SPECIAL, LAYER_0, LAYER_1, MOD_LSHIFT, MOD_LCTRL },
+      { NONE, NONE, NONE, NONE, NONE,
+        NONE, NONE, UP, NONE, NONE,
+        NONE, RIGHT, DOWN, LEFT, NONE,
+        NONE, NONE, NONE, NONE, NONE,
+        NONE, NONE, NONE, NONE, NONE },
     },
     // Right Keyboard
     {
@@ -114,11 +113,11 @@ private:
         LAYER_SPECIAL, LAYER_0, LAYER_1, MOD_LSHIFT, MOD_LCTRL },
 
       // L2'
-      { TURNOFF, NONE, NONE, NONE, AGAIN,
-        VOLUMEUP, MOUSE_B1, MOUSE_UP, MOUSE_B2, PLAYPAUSE,
-        VOLUMEDOWN, MOUSE_LEFT, MOUSE_B3, MOUSE_RIGHT, NEXTSONG,
-        MUTE, SCROLL_DOWN, MOUSE_DOWN, SCROLL_UP, PREVIOUSSONG,
-        LAYER_SPECIAL, LAYER_0, LAYER_1, MOD_LSHIFT, MOD_LCTRL },
+      { NONE, NONE, NONE, NONE, NONE,
+        NONE, NONE, UP, NONE, NONE,
+        NONE, LEFT, DOWN, RIGHT, NONE,
+        NONE, NONE, NONE, NONE, NONE,
+        NONE, NONE, NONE, NONE, NONE },
     }
   };
 #ifdef LEFT_SIDE
@@ -180,6 +179,7 @@ int Keyboard::Scan() {
   keySideState = isLeftSide
                    ? keySideState |= ~keyPressState
                    : keySideState &= keyPressState;
+  menu.show = currentLayer == 5;
 
   return keyPressState;
 }
@@ -267,9 +267,38 @@ void Keyboard::HandleInternalKeyFunctions(int keycode, bool state) {
     case KeyFunction::TURNOFF:
       {
         if (IsKeyClicked(keycode)) {
-          if (bluetooth.IsConnected() || bluetooth.IsSearching()) bluetooth.Disconnect();
-          else bluetooth.Reconnect();
+          if (bluetooth.IsOn())
+            bluetooth.TurnOff();
+          else bluetooth.TurnOn();
         }
+        break;
+      }
+    case KeyFunction::DOWN:
+      {
+        if (menu.show)
+          if (IsKeyClicked(keycode))
+            menu.NextOption();
+        break;
+      }
+    case KeyFunction::UP:
+      {
+        if (menu.show)
+          if (IsKeyClicked(keycode))
+            menu.PrevOption();
+        break;
+      }
+    case KeyFunction::LEFT:
+      {
+        if (menu.show)
+          if (IsKeyClicked(keycode))
+            menu.DecrCurrentValue();
+        break;
+      }
+    case KeyFunction::RIGHT:
+      {
+        if (menu.show)
+          if (IsKeyClicked(keycode))
+            menu.IncrCurrentValue();
         break;
       }
   }
