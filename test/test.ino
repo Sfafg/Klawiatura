@@ -1,6 +1,5 @@
 //#define LEFT_SIDE
 #include "Adafruit_TinyUSB.h"
-#include "KeyFunction.h"
 #include "Hid.h"
 #include "Bluetooth.h"
 #include "USB.h"
@@ -20,7 +19,7 @@ void setup() {
 }
 
 void loop() {
-  auto start = millis();
+  scanTimer.BeginSample();
   if (menu.GetValue(Menu::Option::SleepTime) >= 0)
     delay(menu.GetValue(Menu::Option::SleepTime));
   keyboard.Scan();
@@ -29,22 +28,18 @@ void loop() {
   for (int i = 0; i < 25; i++)
     if (keyboard.GetKeyState(i))
       hid.PressKey(keyboard.GetKeyFunction(i));
+  scanTimer.EndSample();
 
-  auto end = millis();
-  scanTimer.AddSample(end - start);
-
-  start = millis();
+  bltTimer.BeginSample();
   bluetooth.SendRaport();
   usb.SendRaport();
-  end = millis();
-  bltTimer.AddSample(end - start);
+  bltTimer.EndSample();
 
-  start = millis();
   static int lastDrawTime = millis();
   if (millis() - lastDrawTime > menu.GetValue(Menu::Option::DrawDelay)) {
+    drawTimer.BeginSample();
     DisplayDraw();
     lastDrawTime = millis();
+    drawTimer.BeginSample();
   }
-  end = millis();
-  drawTimer.AddSample(end - start);
 }
