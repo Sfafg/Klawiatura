@@ -13,19 +13,8 @@ uint8_t Timer::Max() const {
     return max;
 }
 
+Timer totalTimer;
 Timer scanTimer;
 Timer bltTimer;
+Timer sendDataTimer;
 Timer drawTimer;
-
-void DrawTimers(U8G2_SSD1306_128X64_NONAME_1_HW_I2C &display) {
-    display.setFont(u8g2_font_ncenB08_tr);
-    display.setCursor(70, 20);
-    display.print(scanTimer.Max());
-    display.print("ms.");
-    display.setCursor(70, 30);
-    display.print(bltTimer.Max());
-    display.print("ms.");
-    display.setCursor(70, 40);
-    display.print(drawTimer.Max());
-    display.print("ms.");
-}

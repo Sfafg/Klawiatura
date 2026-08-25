@@ -1,5 +1,6 @@
 #pragma once
 #include "KeyFunction.h"
+#include "Hid.h"
 #include <bluefruit.h>
 #include "Adafruit_TinyUSB.h"
 
@@ -18,7 +19,7 @@ void USB::Begin() {
         TUD_HID_REPORT_DESC_CONSUMER(HID_REPORT_ID(3))
     };
     if (!TinyUSBDevice.isInitialized()) { TinyUSBDevice.begin(0); }
-    usb_hid.setPollInterval(2);
+    usb_hid.setPollInterval(1);
     usb_hid.setReportDescriptor(desc_hid_report, sizeof(desc_hid_report));
 #ifdef LEFT_SIDE
     usb_hid.setStringDescriptor("Keyboard_L");
@@ -41,9 +42,7 @@ void USB::SendRaport() {
     if (!TinyUSBDevice.mounted()) return;
     if (!usb_hid.ready()) return;
 
-    if (!hid.IsEqual()) usb_hid.keyboardReport(1, hid.modifier, hid.keycodes);
-
-    if (!hid.IsMouseEqual()) usb_hid.mouseReport(2, hid.buttons, hid.mouseX, hid.mouseY, hid.scroll, 0);
-
-    if (!hid.IsConsumerEqual()) usb_hid.sendReport16(3, hid.consumerKey);
+    if (!hid.IsKeyboardRaportSame()) usb_hid.keyboardReport(1, hid.modifier, hid.keycodes);
+    if (!hid.IsConsumerRaportSame()) usb_hid.sendReport16(3, hid.consumerKey);
+    if (!hid.IsMouseRaportSame()) usb_hid.mouseReport(2, hid.buttons, hid.mouseX, hid.mouseY, hid.scroll, 0);
 }

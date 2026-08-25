@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../../..,../../..,../../..,../../..,../../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../../..,../../..,../../../..,../../../..",
+  "compiler.optimization_flags": "",
+  "customBuildProperties": "",
+  "fqbn": "adafruit:nrf52:feather52840",
+  "hardwareFolders": "/home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0,/home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0",
+  "otherLibrariesFolders": "/home/slawek/Arduino/libraries",
+  "sketchLocation": "/home/slawek/dev/Klawiatura/test"
+}

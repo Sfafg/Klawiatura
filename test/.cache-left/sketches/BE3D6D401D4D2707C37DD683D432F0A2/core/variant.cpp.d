@@ -1,0 +1,37 @@
+/home/slawek/dev/Klawiatura/test/.cache-left/sketches/BE3D6D401D4D2707C37DD683D432F0A2/core/variant.cpp.o: \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/variants/feather_nrf52840_express/variant.cpp \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/variants/feather_nrf52840_express/variant.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/WVariant.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf52840.h \
+ /home/slawek/.arduino15/packages/adafruit/tools/CMSIS/5.7.0/CMSIS/Core/Include/core_cm4.h \
+ /home/slawek/.arduino15/packages/adafruit/tools/CMSIS/5.7.0/CMSIS/Core/Include/cmsis_version.h \
+ /home/slawek/.arduino15/packages/adafruit/tools/CMSIS/5.7.0/CMSIS/Core/Include/cmsis_compiler.h \
+ /home/slawek/.arduino15/packages/adafruit/tools/CMSIS/5.7.0/CMSIS/Core/Include/cmsis_gcc.h \
+ /home/slawek/.arduino15/packages/adafruit/tools/CMSIS/5.7.0/CMSIS/Core/Include/mpu_armv7.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/system_nrf52840.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/system_nrf.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf52840_bitfields.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf51_to_nrf52840.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf52_to_nrf52840.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/compiler_abstraction.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_soc.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_svc.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_error.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_error_soc.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_sdm.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_error_sdm.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/softdevice/s140_nrf52_6.1.1_API/include/nrf_soc.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/hal/nrf_gpio.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/nrfx.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx_config.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/drivers/nrfx_common.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf_peripherals.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/mdk/nrf52840_peripherals.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx_glue.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/soc/nrfx_irqs.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/soc/nrfx_irqs_nrf52840.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/soc/nrfx_coredep.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/nordic/nrfx/drivers/nrfx_errors.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/wiring_constants.h \
+ /home/slawek/.arduino15/packages/adafruit/hardware/nrf52/1.7.0/cores/nRF5/wiring_digital.h

@@ -1,45 +1,57 @@
-//#define LEFT_SIDE
 #include "Adafruit_TinyUSB.h"
+#include "KeyScanner.h"
 #include "Hid.h"
 #include "Bluetooth.h"
 #include "USB.h"
-#include "Menu.h"
 #include "Keyboard.h"
+#include "KeyboardBridge.h"
 #include "Display.h"
 #include "Timers.h"
 
+// Program aware layouty ?
+
 void setup() {
-  Serial.begin(9600);
-  Bluefruit.begin();
-  menu.Begin();
-  keyboard.Begin();
-  bluetooth.Begin();
+  // Serial.begin(9600);
+  // delay(2000);
+  
+  KeyScanner::Init();
+  Bluetooth::Init();
   usb.Begin();
-  DisplayInit();
+  totalTimer.BeginSample();
 }
 
 void loop() {
+  totalTimer.EndSample();
+  totalTimer.BeginSample();
+  // Physical key state.
+  delay(7);
   scanTimer.BeginSample();
-  if (menu.GetValue(Menu::Option::SleepTime) >= 0)
-    delay(menu.GetValue(Menu::Option::SleepTime));
-  keyboard.Scan();
-  hid.Clear();
+  int physicalKeyState = KeyScanner::Scan();
 
-  for (int i = 0; i < 25; i++)
-    if (keyboard.GetKeyState(i))
-      hid.PressKey(keyboard.GetKeyFunction(i));
+  // GetOtherKeyboard's state.
+  // const KeyboardData& otherState = KeyboardBridge::GetData(); 
+
+  // Logical key state.
+  KeyFunction activeKeyFunctions[32];
+  int activeKeyFunctionCount = Keyboard::HandleKeys(physicalKeyState, activeKeyFunctions);
   scanTimer.EndSample();
 
+  // Key state transmission.
   bltTimer.BeginSample();
-  bluetooth.SendRaport();
-  usb.SendRaport();
-  bltTimer.EndSample();
+  hid.PrepareRaports(activeKeyFunctions, activeKeyFunctionCount);
+  sendDataTimer.BeginSample();
+  // KeyboardBridge::SendData({hid.modifier});
+  // hid.modifier |=otherState.modifiers;
+  sendDataTimer.EndSample();
 
-  static int lastDrawTime = millis();
-  if (millis() - lastDrawTime > menu.GetValue(Menu::Option::DrawDelay)) {
-    drawTimer.BeginSample();
-    DisplayDraw();
-    lastDrawTime = millis();
-    drawTimer.BeginSample();
-  }
+  Bluetooth::SendRaport();
+  if(!Bluetooth::IsConnected())
+    usb.SendRaport();
+
+  bltTimer.EndSample();
+ 
+  // Display drawing.
+  drawTimer.BeginSample();
+  Display::Draw();
+  drawTimer.EndSample();
 }

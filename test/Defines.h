@@ -1,0 +1,29 @@
+#pragma once
+// #define RIGHT_SIDE
+
+#ifdef RIGHT_SIDE
+#define IS_RIGHT_SIDE true
+#else
+#define IS_RIGHT_SIDE false
+#endif
+#define IS_LEFT_SIDE !IS_RIGHT_SIDE
+
+// ROW_COUNT * COLUMN_COUNT <= 32 !!!
+#define ROW_COUNT 5
+#define COLUMN_COUNT 5
+
+#define LAYER_COUNT 6
+#define KEY_LAYER_BIT_COUNT 3 // ceil(log_2(LAYER_COUNT))
+
+#define KEY_CLICK_TIME 150
+#define KEY_HOLD_TIME 150
+#define KEY_DBL_CLICK_TIME 250
+
+#define MAX_CONNECTED_DEVICES 1
+#define SERVICE_UUID "12345678-1234-5678-1234-56789abcdef0"
+#define DATA_UUID "12345678-1234-5678-1234-56789abcdef1"
+
+#ifdef RIGHT_SIDE
+#define CENTRAL_DEVICE
+#endif
+#define IS_CENTRAL_DEVICE IS_RIGHT_SIDE

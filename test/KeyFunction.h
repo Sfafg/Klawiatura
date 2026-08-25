@@ -173,13 +173,6 @@ enum KeyFunction {
     TILDE,
     FIRST_SHIFT_CHAR = EXCLAMATION_MARK,
     LAST_SHIFT_CHAR = TILDE,
-    TURNOFF,
-    MENU,
-    LAYER_SPECIAL,
-    LAYER_0,
-    LAYER_1,
-    LAYER_2,
-    LAYER_3,
     MOUSE_LEFT,
     MOUSE_RIGHT,
     MOUSE_UP,
@@ -192,6 +185,16 @@ enum KeyFunction {
     FIRST_MOUSE = MOUSE_LEFT,
     LAST_MOUSE = SCROLL_UP,
     MOD_RMETA = 0x80 + LAST_HID_MAPPED,
+    // __CONFIG__ REPLACE ExtraFunctions
+    LAYER_SPECIAL,
+    LAYER_0,
+    LAYER_1,
+    LAYER_2,
+    ALT,
+    TURNOFF,
+    START_PAIRING,
+    BEHAVIOUR_CYCLE
+    // __CONFIG__ REPLACE_END
 };
 
 inline bool IsShiftedCharacter(KeyFunction key) {
@@ -241,19 +244,5 @@ inline bool IsHIDModifier(KeyFunction key) {
     default: return false;
     }
 };
-
-inline bool IsAltSpecial(KeyFunction key) {
-    switch (key) {
-    case KeyFunction::A: return true;
-    case KeyFunction::E: return true;
-    case KeyFunction::Z: return true;
-    case KeyFunction::X: return true;
-    case KeyFunction::C: return true;
-    case KeyFunction::O: return true;
-    case KeyFunction::N: return true;
-    case KeyFunction::L: return true;
-    default: return false;
-    }
-}
 
 inline bool IsHIDMapped(KeyFunction key) { return key <= KeyFunction::LAST_HID_MAPPED; };

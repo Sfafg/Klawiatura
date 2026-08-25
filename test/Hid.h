@@ -15,10 +15,9 @@ class Hid {
     uint8_t lastModifier = {};
     uint16_t lastConsumerKey = 0;
     uint8_t lastButtons = 0;
-    void PressKey(KeyFunction key);
-    bool IsEqual();
-    bool IsConsumerEqual();
-    bool IsMouseEqual();
-    void Clear();
+    void PrepareRaports(KeyFunction *keyFunction, int keyFunctionCount);
+    bool IsKeyboardRaportSame();
+    bool IsConsumerRaportSame();
+    bool IsMouseRaportSame();
 };
 extern Hid hid;

@@ -1,0 +1,93 @@
+rule Root = FunctionDeclaration SideDeclaration SideDeclaration;
+
+rule SideDeclaration = SC_Hash Identifire LayerBlock;
+rule LayerBlock = LayerDeclaration LayerBlock | LayerDeclaration;
+rule LayerDeclaration = SC_Hash SC_Hash Identifire LayerLayout;
+rule LayerLayout = KeyFunction LayerLayout | KeyFunction; 
+
+rule FunctionDeclaration = SC_Hash Identifire FunctionBlock; 
+rule FunctionBlock = Function FunctionBlock | Function; 
+rule Function = Identifire OP_Assign SC_LCurly Behaviours SC_RCurly;
+rule Behaviours = Behaviour Behaviours | Behaviour;
+rule Behaviour = Identifire SC_Colon CodeBlock;
+
+rule OP_Assign = "=";
+rule SC_Hash = "#";
+rule SC_LCurly = "\\{";
+rule SC_RCurly = "\\}";
+rule SC_LSquare = "\\[";
+rule SC_RSquare = "\\]";
+rule SC_Colon = ":";
+rule Identifire = "[A-Za-z_][A-Za-z_0-9]*";
+rule KeyFunction = "[^#\\s]+";
+rule CodeBlock = "[^\n\r\v]+";
+
+generator Root = 
+<{// __CONFIG__ _BEGIN_ ../KeyFunction.h ExtraFunctions 
+${Join(Transform(node.children[0]->children[2]->GetChildren(),[](auto* child){return TryGenerateCode(*(child->children[0]));}), ", ", false)}$
+// __CONFIG__ _END_ 
+
+// __CONFIG__ _BEGIN_ ../Keyboard.cpp Layout
+// clang-format off
+    ${TryGenerateCode(*node.children[1])}$
+    ${TryGenerateCode(*node.children[2])}$
+// clang-format on
+// __CONFIG__ _END_
+
+// __CONFIG__ _BEGIN_ ../Keyboard.cpp Handling
+${TryGenerateCode(*node.children[0])}$
+// __CONFIG__ _END_
+}>
+
+generator SideDeclaration = 
+    <{// ${TryGenerateCode(*node.children[1])}$ Keyboard
+    {
+${TryGenerateCode(*node.children[2])}$
+    },}>
+
+generator LayerBlock = <{${Join(Transform(node.GetChildren(),[](auto* child){return TryGenerateCode(*child);}), "\n", false)}$}>
+
+generator LayerDeclaration = 
+<{        // ${TryGenerateCode(*node.children[2])}$
+        {${TryGenerateCode(*node.children[3])}$},}>
+
+generator LayerLayout = <{${Join(Transform(node.GetChildren(),[](auto* child){return TryGenerateCode(*child);}), ", ", false)}$}>
+
+generator FunctionDeclaration = <{${TryGenerateCode(*node.children[2])}$}>
+
+generator FunctionBlock = <{${Join(Transform(node.GetChildren(), [](auto* child){return TryGenerateCode(*child);}))}$}>
+
+generator Function = 
+<{      case KeyFunction::${TryGenerateCode(*node.children[0])}$:{
+        ${TryGenerateCode(*node.children[3])}$
+        break;
+    }}>
+
+generator Behaviours = 
+<{  if(false){}${Join(Transform(node.GetChildren(),[](auto* child){return TryGenerateCode(*child);}), "\n ", false)}$}>
+
+generator Behaviour = 
+<{      else if(${TryGenerateCode(*node.children[0])}$){
+        ${TryGenerateCode(*node.children[2])}$
+    }}>
+
+generator OP_Assign = <{}>
+
+
+generator SC_Hash = <{}>
+
+generator SC_LCurly = <{}>
+
+generator SC_RCurly = <{}>
+
+generator SC_LSquare = <{}>
+
+generator SC_RSquare = <{}>
+
+generator SC_Colon = <{}>
+
+generator Identifire = <{${node.sourceCodeView}$}>
+
+generator KeyFunction = <{${(node.sourceCodeView[0] >= '0' && node.sourceCodeView[0] <= '9' ? "_" : "")+ std::string(node.sourceCodeView)}$}>
+
+generator CodeBlock = <{${node.sourceCodeView}$}>

@@ -13,8 +13,8 @@ class Timer {
     void AddSample(uint8_t sample);
     uint8_t Max() const;
 };
+extern Timer totalTimer;
 extern Timer scanTimer;
 extern Timer bltTimer;
+extern Timer sendDataTimer;
 extern Timer drawTimer;
-
-void DrawTimers(U8G2_SSD1306_128X64_NONAME_1_HW_I2C &display);
